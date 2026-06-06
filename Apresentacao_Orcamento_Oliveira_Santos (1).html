@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orçamento Doméstico · Família Oliveira Santos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#041229;
+  --amber:#F5AC00;
+  --paper:#FBFAF7;
+  --ink:#041229;
+  --muted:#5e6a7d;
+  --faint:#9aa3b2;
+  --line:#e4e0d7;
+  --line2:#d7d2c7;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#16110c;font-family:var(--sans);color:var(--ink);overflow:hidden}
+#deck{position:fixed;inset:0;display:grid;place-items:center;background:#16110c}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--paper);
+  box-shadow:0 40px 120px rgba(0,0,0,.5)}
+
+/* ---------- slide base ---------- */
+.slide{position:absolute;inset:0;padding:54px 68px 56px;opacity:0;visibility:hidden;
+  transition:opacity .55s ease,visibility .55s;display:flex;flex-direction:column}
+.slide.active{opacity:1;visibility:visible}
+.slide.active .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.slide.active .rise:nth-child(2){animation-delay:.06s}
+.slide.active .rise:nth-child(3){animation-delay:.12s}
+.slide.active .rise:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- header / footer chrome ---------- */
+.top{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:34px}
+.brand{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:-.01em}
+.brand .dot{color:var(--amber)}
+.eyebrow-top{font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--faint);
+  text-transform:uppercase}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  padding-top:18px}
+.foot .tag{font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--faint);text-transform:uppercase}
+.pageno{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.05em}
+.pageno b{color:var(--ink)}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#d8d3c8;transition:.3s;display:block}
+.dots i.on{background:var(--ink);width:22px}
+
+/* eyebrow inside body */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--amber)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+
+/* headline */
+h1.head{font-family:var(--serif);font-weight:700;font-size:52px;line-height:1.02;
+  letter-spacing:-.015em;margin-top:10px}
+h1.head.sm{font-size:44px}
+.mark{background:var(--amber);box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  padding:.02em .14em;border-radius:2px}
+.lead{font-size:20px;line-height:1.45;color:var(--muted);max-width:62ch;font-weight:400}
+
+/* ---------- COVER ---------- */
+.cover{padding:54px 68px}
+.cover .top{border-color:var(--ink)}
+.cover-mid{margin-top:54px}
+.cover h1{font-family:var(--serif);font-weight:900;font-size:118px;line-height:.9;letter-spacing:-.03em}
+.cover h1 .l2{display:inline-block;margin-top:6px}
+.cover .sub{margin-top:30px;font-size:21px;color:var(--muted);max-width:54ch;line-height:1.4}
+.cover .meta{margin-top:34px;font-size:15px;color:var(--ink);line-height:1.7}
+.cover .meta b{font-weight:700}
+.cover .meta span{color:var(--faint)}
+
+/* ---------- SECTION DIVIDER ---------- */
+.divider{justify-content:center;padding:64px 72px}
+.divider .top{border-color:rgba(255,255,255,.25)}
+.divider.amber{background:var(--amber)}
+.divider.amber .brand,.divider.amber h1,.divider.amber .lead{color:var(--navy)}
+.divider.amber .kicker{color:rgba(4,18,41,.6)}
+.divider.navy{background:var(--navy)}
+.divider.navy .brand,.divider.navy h1{color:#fff}
+.divider.navy .brand .dot{color:var(--amber)}
+.divider.navy .lead{color:rgba(255,255,255,.72)}
+.divider.navy .kicker{color:rgba(255,255,255,.5)}
+.divider h1{font-family:var(--serif);font-weight:700;font-size:108px;line-height:.92;letter-spacing:-.03em;margin:18px 0 26px}
+.divider .lead{max-width:54ch;font-size:20px}
+.divider .top{display:flex;justify-content:space-between}
+.divider .secnum{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.divider.amber .secnum{color:var(--navy)}
+.divider.navy .secnum{color:rgba(255,255,255,.85)}
+.divider .brand2{font-family:var(--serif);font-weight:900;font-size:24px}
+
+/* ---------- generic layout helpers ---------- */
+.body{flex:1;display:flex;flex-direction:column;justify-content:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.split-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:30px}
+.right-note{font-size:17px;line-height:1.5;color:var(--muted);text-align:right}
+
+/* data rows (FitFeed style) */
+.rows{margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.row .lbl{font-size:18px;font-weight:600}
+.row .lbl small{display:block;font-size:12.5px;font-weight:500;color:var(--faint);margin-top:3px;letter-spacing:.01em}
+.row .val{font-family:var(--serif);font-size:30px;font-weight:600}
+.row.tot{background:var(--amber);border:0;padding:18px 20px;margin-top:6px;border-radius:6px}
+.row.tot .lbl{font-weight:800;font-size:18px;letter-spacing:.01em}
+.row.tot .val{font-size:34px}
+.row.tot .pct{font-size:12px;font-weight:700;color:rgba(4,18,41,.7);text-align:right}
+
+/* big number */
+.bignum{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:.9}
+
+/* split bar (2 seg) */
+.sbar{display:flex;height:60px;border-radius:8px;overflow:hidden;margin:22px 0 14px}
+.sbar .seg{display:flex;align-items:center;padding:0 20px;color:#fff;font-weight:700;font-size:15px}
+.sbar .seg.a{background:var(--navy)}
+.sbar .seg.b{background:var(--amber);color:var(--navy)}
+.legend2{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.legend2 b{color:var(--ink)}
+
+/* stacked structure bar */
+.stack{display:flex;height:78px;border-radius:8px;overflow:hidden;margin:26px 0}
+.stack .s{display:flex;flex-direction:column;justify-content:center;padding:0 22px;color:#fff}
+.stack .s small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.stack .s b{font-family:var(--serif);font-size:26px;font-weight:600}
+.stack .s.fix{background:var(--navy);flex:83.25}
+.stack .s.var{background:#3f78a3;flex:11.72}
+.stack .s.dis{background:var(--amber);color:var(--navy);flex:5.02}
+.stack .s.dis small{opacity:.65}
+
+/* cards (critical / healthy) */
+.cards{display:grid;gap:22px}
+.cards.c2{grid-template-columns:1fr 1fr}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.card{border-radius:12px;padding:26px 26px 24px;position:relative}
+.card .ctag{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  padding:4px 9px;border-radius:99px;display:inline-block;margin-bottom:14px}
+.card .cname{font-family:var(--serif);font-size:27px;font-weight:600}
+.card .cbig{font-family:var(--serif);font-size:46px;font-weight:600;margin:6px 0 2px;letter-spacing:-.02em}
+.card .cdesc{font-size:13.5px;line-height:1.5;color:inherit;opacity:.8;margin-top:8px}
+.card.crit{background:var(--navy);color:#fff}
+.card.crit .ctag{background:var(--amber);color:var(--navy)}
+.card.crit .cdesc{color:rgba(255,255,255,.78)}
+.card.good{background:#fff;border:1.5px solid var(--line2)}
+.card.good::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--amber);border-radius:12px 12px 0 0}
+.card.good .ctag{background:#eef2f7;color:#3f5a78}
+.card.good .cname{margin-top:6px}
+
+.seal{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--navy);color:#fff;
+  padding:12px 20px;border-radius:99px;font-weight:700;font-size:16px}
+.seal b{font-family:var(--serif);color:var(--amber);font-size:19px}
+
+/* indicators grid */
+.indgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.ind{border:1.5px solid var(--line2);border-radius:11px;padding:18px 20px;background:#fff}
+.ind .iname{font-size:13px;font-weight:700;color:var(--muted);min-height:34px}
+.ind .ival{font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:-.02em;margin:4px 0 10px}
+.status{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:99px;display:inline-block}
+.status.crit{background:var(--navy);color:var(--amber)}
+.status.ok{background:#eef2f7;color:#2d6391}
+.status.warn{background:var(--amber);color:var(--navy)}
+
+/* comparison bars */
+.cmp{display:flex;flex-direction:column;gap:13px;margin-top:6px}
+.cmprow{display:grid;grid-template-columns:148px 1fr 96px;align-items:center;gap:16px}
+.cmprow .cl{font-size:14.5px;font-weight:600}
+.cmprow .track{position:relative;height:26px;background:#edeae2;border-radius:6px;overflow:visible}
+.cmprow .fill{position:absolute;top:0;left:0;height:100%;border-radius:6px;background:var(--navy)}
+.cmprow .fill.over{background:var(--amber)}
+.cmprow .limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--navy);opacity:.55}
+.cmprow .limit::after{content:attr(data-l);position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+  font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.cmprow .st{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.cmprow .st.crit{color:var(--navy)}
+.cmprow .st.ok{color:#2d6391}
+.cmprow .st.low{color:var(--faint)}
+
+/* 50/30/20 */
+.rule5020{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-top:10px}
+.vbars{display:flex;gap:26px;align-items:flex-end;height:300px}
+.vbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.vbar .colname{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.vstack{display:flex;flex-direction:column;border-radius:6px;overflow:hidden;height:100%}
+.vstack span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;text-align:center}
+.vneed{background:var(--navy)}.vwant{background:#3f78a3}.vsave{background:var(--amber);color:var(--navy)}
+
+/* donut */
+.donutwrap{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:center}
+.dlegend{display:grid;grid-template-columns:1fr 1fr;gap:5px 26px;font-size:13px}
+.dlegend .li{display:flex;align-items:center;gap:9px;padding:4px 0;border-bottom:1px solid var(--line)}
+.dlegend .sw{width:11px;height:11px;border-radius:3px;flex:none}
+.dlegend .nm{flex:1;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlegend .vv{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* waterfall */
+.wf{display:flex;align-items:flex-end;gap:30px;height:300px;margin-top:54px;padding-bottom:30px;position:relative}
+.wf .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.wf .bar{width:100%;border-radius:7px 7px 0 0;position:relative;transition:.6s}
+.wf .bar.rev{background:var(--navy)}
+.wf .bar.exp{background:var(--amber)}
+.wf .bar.res{background:var(--navy)}
+.wf .cap{position:absolute;top:-30px;font-family:var(--serif);font-weight:600;font-size:23px;width:100%;text-align:center}
+.wf .cn{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.wf .cn small{display:block;color:var(--faint);font-weight:600;font-size:11px}
+
+/* appendix dense */
+.apx{columns:3;column-gap:30px;font-size:12px;margin-top:6px}
+.apx .cat{break-inside:avoid;margin-bottom:14px}
+.apx .cat h4{font-size:13px;font-weight:800;display:flex;justify-content:space-between;
+  border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-bottom:5px}
+.apx .cat h4 span{font-family:var(--serif);font-weight:600}
+.apx .it{display:flex;justify-content:space-between;color:var(--muted);padding:1.5px 0}
+.apx .it b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* references */
+.refs{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);counter-reset:r}
+.refs .r{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);padding-left:34px;position:relative}
+.refs .r::before{counter-increment:r;content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;
+  font-family:var(--serif);color:var(--amber);font-weight:600;font-size:15px}
+.refs .r i{color:#fff;font-weight:600}
+
+/* plan steps */
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.step{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--line2);border-radius:11px;padding:18px 20px;background:#fff}
+.step .n{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--amber);line-height:1}
+.step h4{font-size:16px;font-weight:700;margin-bottom:5px}
+.step p{font-size:13px;color:var(--muted);line-height:1.45}
+
+/* family diagram */
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px;position:relative}
+.person{border-radius:12px;padding:22px 18px;text-align:center;border:1.5px solid var(--line2);background:#fff}
+.person.renda{background:var(--navy);color:#fff;border-color:var(--navy)}
+.person .av{width:64px;height:64px;border-radius:99px;margin:0 auto 14px;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:26px;background:#eef2f7;color:var(--navy)}
+.person.renda .av{background:var(--amber);color:var(--navy)}
+.person .pn{font-family:var(--serif);font-size:22px;font-weight:600}
+.person .pr{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.person.renda .pr{color:rgba(255,255,255,.75)}
+.person .pi{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;color:var(--faint)}
+.person.renda .pi{color:var(--amber)}
+.fambrace{margin-top:18px;display:flex;gap:16px}
+.fambrace .b{flex:1;text-align:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:10px;border-top:2px solid var(--line2)}
+.fambrace .b.r{color:var(--navy);border-color:var(--navy)}
+
+.methodnote{margin-top:20px;font-size:13px;color:var(--faint);font-style:italic;line-height:1.5}
+
+/* horizontal cash flow */
+.hflow{display:flex;flex-direction:column;gap:22px;margin-top:30px}
+.hfrow{display:grid;grid-template-columns:240px 1fr 150px;align-items:center;gap:20px}
+.hfrow .hlbl{font-size:16px;font-weight:600}
+.hfrow .hlbl small{display:block;font-size:12px;color:var(--faint);font-weight:600}
+.hftrack{height:46px;background:#edeae2;border-radius:8px;overflow:hidden}
+.hffill{height:100%;border-radius:8px;min-width:5px}
+.hffill.rev{background:var(--navy)}
+.hffill.exp{background:var(--amber)}
+.hffill.res{background:var(--navy)}
+.hfval{font-family:var(--serif);font-size:26px;font-weight:600;text-align:right}
+.hfval.amber{color:#b07d00}
+
+/* reserve gauge */
+.resgrid{display:grid;grid-template-columns:300px 1fr;gap:46px;align-items:center;margin-top:18px}
+.resbig{font-family:var(--serif);font-size:96px;font-weight:600;letter-spacing:-.03em;line-height:.85}
+.resbig small{display:block;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--faint);letter-spacing:.04em;margin-top:10px}
+.gscale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--faint);margin-bottom:8px}
+.gauge{position:relative;height:56px;background:#edeae2;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.gauge .band{position:absolute;top:0;bottom:0;left:50%;right:0;background:rgba(245,172,0,.22);border-left:2px dashed var(--amber)}
+.gauge .now{position:absolute;top:0;bottom:0;left:0;background:var(--navy);display:flex;align-items:center}
+.gauge .nowlab{color:#fff;font-size:12px;font-weight:700;padding-left:9px;white-space:nowrap}
+.resnote{display:flex;gap:18px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:18px 24px;margin-top:22px}
+.resnote .rn-n{font-family:var(--serif);font-size:46px;font-weight:700;color:var(--amber);line-height:1;flex:none}
+.resnote p{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+.resnote p b{color:#fff}
+
+/* impact before/after */
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.imcard{border:1.5px solid var(--line2);border-radius:12px;padding:24px;background:#fff;position:relative}
+.imcard::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--amber);border-radius:12px 12px 0 0}
+.imcard .imname{font-size:13px;font-weight:700;color:var(--muted);min-height:36px}
+.imrow{display:flex;align-items:baseline;gap:12px;margin-top:10px}
+.imnow{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(154,163,178,.55)}
+.imarrow{color:var(--amber);font-weight:800;font-size:20px}
+.imgoal{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--navy)}
+
+/* timing chip on plan steps */
+.step .when{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+
+/* nav */
+.nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
+.nav button{width:42px;height:42px;border-radius:99px;border:0;background:rgba(255,255,255,.12);
+  color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.2s;backdrop-filter:blur(6px)}
+.nav button:hover{background:var(--amber);color:var(--navy)}
+.counter{position:fixed;bottom:30px;right:26px;color:rgba(255,255,255,.5);font-size:12px;font-weight:700;letter-spacing:.1em;z-index:50}
+.hint{position:fixed;bottom:32px;left:26px;color:rgba(255,255,255,.35);font-size:11px;letter-spacing:.05em;z-index:50}
+@media (max-width:520px){.hint{display:none}}
+</style>
+</head>
+<body>
+<div id="deck"><div id="stage"></div></div>
+<div class="nav"><button id="prev" aria-label="anterior">‹</button><button id="next" aria-label="próximo">›</button></div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">23</span></div>
+<div class="hint">← →  ou clique para avançar</div>
+
+<script>
+let N = 23;
+const SECT = "ORÇAMENTO DOMÉSTICO";
+
+/* shared chrome builder */
+function chrome(eyebrowTop){
+  return `<div class="top"><div class="brand">IBMEC<span class="dot">.</span></div>
+    <div class="eyebrow-top">${eyebrowTop}</div></div>`;
+}
+function foot(tag){
+  return `<div class="foot"><div class="tag">${tag}</div>
+    <div class="dots"></div>
+    <div class="pageno"></div></div>`;
+}
+
+/* ---- expense data ---- */
+const CATS=[
+ {n:"Moradia",v:15000,pr:"35,7%",pd:"35,9%",c:"Fixo"},
+ {n:"Transporte",v:8000,pr:"19,1%",pd:"19,1%",c:"Fixo"},
+ {n:"Educação",v:5200,pr:"12,4%",pd:"12,4%",c:"Fixo"},
+ {n:"Saúde",v:3000,pr:"7,1%",pd:"7,2%",c:"Fixo"},
+ {n:"Alimentação",v:3900,pr:"9,3%",pd:"9,3%",c:"Variável"},
+ {n:"Comunicação",v:340,pr:"0,8%",pd:"0,8%",c:"Fixo"},
+ {n:"Lazer e Cultura",v:1150,pr:"2,7%",pd:"2,8%",c:"Discric."},
+ {n:"Vestuário e Cuid. Pessoais",v:950,pr:"2,3%",pd:"2,3%",c:"Discric."},
+ {n:"Seguros",v:1300,pr:"3,1%",pd:"3,1%",c:"Fixo"},
+ {n:"Pet",v:360,pr:"0,9%",pd:"0,9%",c:"Variável"},
+ {n:"Academia e Esportes",v:560,pr:"1,3%",pd:"1,3%",c:"Fixo"},
+ {n:"Gastos Diversos/Imprev.",v:640,pr:"1,5%",pd:"1,5%",c:"Variável"},
+ {n:"Serviços Domésticos",v:1400,pr:"3,3%",pd:"3,3%",c:"Fixo"},
+];
+const ITEMS={
+ "Moradia":[["Financiamento imobiliário","11.200,00"],["Condomínio","2.100,00"],["Energia elétrica","580,00"],["Água","220,00"],["Gás","140,00"],["Internet","160,00"],["IPTU (rateio mensal)","600,00"]],
+ "Transporte":[["Financiamento carro 1","3.400,00"],["Financiamento carro 2","2.600,00"],["Combustível","900,00"],["Manutenção","350,00"],["Estacionamento/pedágio","220,00"],["IPVA (rateio mensal)","530,00"]],
+ "Educação":[["Mensalidade Lucas","2.350,00"],["Mensalidade Sofia","1.980,00"],["Material escolar","240,00"],["Curso de inglês","630,00"]],
+ "Saúde":[["Plano de saúde (4 vidas)","2.250,00"],["Medicamentos","285,00"],["Consultas avulsas","175,00"],["Terapia","290,00"]],
+ "Alimentação":[["Mercado","2.300,00"],["Feira","290,00"],["Padaria","320,00"],["Refeições no trabalho","520,00"],["Delivery","470,00"]],
+ "Comunicação":[["Celular Ricardo","119,90"],["Celular Camila","99,90"],["Celular Lucas","64,90"],["Celular Sofia","55,30"]],
+ "Lazer e Cultura":[["Streamings","124,70"],["Cinema","235,30"],["Restaurantes","340,00"],["Viagens (provisão)","450,00"]],
+ "Vestuário e Cuid. Pessoais":[["Roupas","420,00"],["Salão","230,00"],["Barbearia","110,00"],["Cosméticos","190,00"]],
+ "Seguros":[["Seguro auto 1","430,00"],["Seguro auto 2","350,00"],["Seguro de vida","360,00"],["Seguro residencial","160,00"]],
+ "Pet":[["Ração","170,00"],["Veterinário","110,00"],["Banho/tosa","80,00"]],
+ "Academia e Esportes":[["Academia (casal)","260,00"],["Natação Sofia","180,00"],["Futebol Lucas","120,00"]],
+ "Gastos Diversos/Imprev.":[["Presentes","180,00"],["Doações","150,00"],["Assinaturas","95,00"],["Imprevistos","215,00"]],
+ "Serviços Domésticos":[["Diarista (2x/semana)","1.400,00"]],
+};
+const fmt=v=>v.toLocaleString('pt-BR');
+
+/* navy tint ramp for donut */
+const RAMP=["#041229","#0d2a4d","#16406b","#205684","#2f6c98","#4180a8","#5895ba","#74a8c8","#92bad5","#b0cae0","#c9d8ea","#dde7f2","#eef3f8"];
+
+const slides=[];
+
+/* ===== builders ===== */
+let apx='';CATS.forEach(c=>{let its='';ITEMS[c.n].forEach(([n,v])=>{its+=`<div class="it"><span>${n}</span><b>${v}</b></div>`;});
+  apx+=`<div class="cat"><h4>${c.n}<span>R$ ${fmt(c.v)}</span></h4>${its}</div>`;});
+
+const CMP=[
+ {n:"Moradia",real:35.7,w:89,lim:75,limL:"teto ~30%",st:"Crítico",cl:"crit",over:true},
+ {n:"Transporte",real:19.1,w:64,lim:50,limL:"~15%",st:"Crítico",cl:"crit",over:true},
+ {n:"Educação",real:12.4,w:41,lim:67,limL:"≤20%",st:"Saudável",cl:"ok",over:false},
+ {n:"Saúde",real:7.1,w:24,lim:33,limL:"5–10%",st:"Saudável",cl:"ok",over:false},
+ {n:"Alimentação",real:9.3,w:31,lim:50,limL:"10–15%",st:"Abaixo",cl:"low",over:false},
+ {n:"Lazer",real:2.7,w:12,lim:33,limL:"5–10%",st:"Abaixo",cl:"low",over:false},
+];
+let cmpHtml='';CMP.forEach(r=>{cmpHtml+=`<div class="cmprow"><div class="cl">${r.n} <span style="color:var(--faint);font-weight:600">${String(r.real).replace('.',',')}%</span></div>
+  <div class="track"><div class="fill ${r.over?'over':''}" style="width:${r.w}%"></div><div class="limit" data-l="padrão ${r.limL}" style="left:${r.lim}%"></div></div>
+  <div class="st ${r.cl}">${r.st}</div></div>`;});
+
+const IND=[
+ {n:"Fluxo de caixa mensal",v:"+R$ 200",s:"warn",st:"Superávit mínimo"},
+ {n:"Taxa de poupança",v:"0,48%",s:"crit",st:"Crítico"},
+ {n:"Gastos fixos / var.+discric.",v:"83% / 17%",s:"crit",st:"Crítico"},
+ {n:"Cobertura de emergência",v:"0,6 mês",s:"crit",st:"Crítico"},
+ {n:"Despesa per capita",v:"R$ 10.450",s:"ok",st:"Referência"},
+ {n:"Índice de saúde financeira",v:"Crítico",s:"crit",st:"Padrão acima da renda"},
+];
+let indHtml='';IND.forEach(i=>{indHtml+=`<div class="ind"><div class="iname">${i.n}</div><div class="ival">${i.v}</div><span class="status ${i.s}">${i.st}</span></div>`;});
+
+/* 1 — COVER */
+slides.push(`<section class="slide cover">
+  <div class="top"><div class="brand">IBMEC<span class="dot">.</span></div>
+    <div class="eyebrow-top">PLANEJAMENTO FINANCEIRO E CONTROLADORIA</div></div>
+  <div class="cover-mid">
+    <h1 class="rise">Orçamento<br><span class="l2"><span class="mark">Doméstico</span></span></h1>
+    <p class="sub rise">Análise financeira de uma família · Estudo de caso: os Oliveira Santos, São Paulo/SP.</p>
+    <div class="meta rise"><b>Gabriel Chamas</b> <span>· 202504007318</span><br>
+      <b>João Gabriel Stor</b> <span>· 202208462898</span></div>
+  </div>
+  <div class="foot"><div class="tag">Diretoria acadêmica · IBMEC</div>
+    <div class="pageno">05 · 06 · 2026</div></div>
+</section>`);
+
+/* 2 — TESE */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · INTRODUÇÃO")}
+  <div class="body">
+    <div class="eyebrow rise">A tese</div>
+    <h1 class="head rise">Renda alta não é sinônimo de<br><span class="mark">saúde financeira.</span></h1>
+    <p class="lead rise" style="margin-top:24px">Uma família que ganha R$ 42.000 líquidos por mês pode, ainda assim, viver no limite. Este trabalho mostra como — e o que os números revelam por trás de um orçamento que "fecha no zero".</p>
+  </div>
+  ${foot("Introdução")}
+</section>`);
+
+/* 3 — DIVIDER A FAMÍLIA */
+slides.push(`<section class="slide divider amber">
+  <div class="top"><div class="secnum">Seção 01 · Perfil</div><div class="brand2">IBMEC.</div></div>
+  <div class="rise"><div class="kicker">Quem analisamos</div>
+  <h1>A família</h1>
+  <p class="lead">Quatro pessoas, dois profissionais da saúde, um padrão de vida de classe média-alta paulistana.</p></div>
+</section>`);
+
+/* 4 — QUEM SÃO */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · A FAMÍLIA")}
+  <div class="eyebrow rise">Perfil</div>
+  <h1 class="head sm rise" style="margin-bottom:6px">Os Oliveira Santos</h1>
+  <div class="fam rise">
+    <div class="person renda"><div class="av">R</div><div class="pn">Ricardo</div><div class="pr">43 anos · Médico cardiologista</div><div class="pi">Renda · R$ 25.000</div></div>
+    <div class="person renda"><div class="av">C</div><div class="pn">Camila</div><div class="pr">39 anos · Cirurgiã-dentista (consultório próprio)</div><div class="pi">Renda · R$ 17.000</div></div>
+    <div class="person"><div class="av">L</div><div class="pn">Lucas</div><div class="pr">13 anos · 8º ano, escola particular</div><div class="pi">Dependente</div></div>
+    <div class="person"><div class="av">S</div><div class="pn">Sofia</div><div class="pr">9 anos · 4º ano, escola particular</div><div class="pi">Dependente</div></div>
+  </div>
+  <div class="fambrace rise"><div class="b r">↑ Fontes de renda do orçamento</div><div class="b">↑ Dependentes</div></div>
+  <p class="methodnote rise">Família fictícia. Valores de renda e despesa calibrados por pesquisa de mercado 2025/2026 para São Paulo (mensalidades, plano de saúde e custo do crédito).</p>
+  ${foot("A família · Perfil")}
+</section>`);
+
+/* 5 — FONTES DE RENDA */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · A FAMÍLIA")}
+  <div class="eyebrow rise">Fontes de renda</div>
+  <h1 class="head rise" style="margin-bottom:4px">Duas rendas somam <span class="bignum" style="font-size:64px;display:inline-block;vertical-align:-8px">R$ 42.000</span></h1>
+  <div class="rise" style="margin-top:14px">
+    <div class="sbar"><div class="seg a" style="flex:59.5">Ricardo · 59,5%</div><div class="seg b" style="flex:40.5">Camila · 40,5%</div></div>
+    <div class="legend2"><span><b>Ricardo</b> — honorários médicos · R$ 25.000</span><span><b>Camila</b> — pró-labore + lucros · R$ 17.000</span></div>
+  </div>
+  <p class="lead rise" style="margin-top:26px;font-size:18px">Líquido, já descontados impostos e contribuições. É a base contra a qual todas as despesas serão medidas.</p>
+  ${foot("A família · Renda")}
+</section>`);
+
+/* 6 — DIVIDER O ORÇAMENTO */
+slides.push(`<section class="slide divider amber">
+  <div class="top"><div class="secnum">Seção 02 · Despesas</div><div class="brand2">IBMEC.</div></div>
+  <div class="rise"><div class="kicker">Para onde vai o dinheiro</div>
+  <h1>O orçamento</h1>
+  <p class="lead">Treze categorias, R$ 41.800 em despesas, e um saldo de apenas R$ 200 no fim do mês.</p></div>
+</section>`);
+
+/* 7 — DONUT distribuição */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DESPESAS")}
+  <div class="eyebrow rise">Distribuição</div>
+  <h1 class="head sm rise" style="margin-bottom:18px">Para onde vai o dinheiro</h1>
+  <div class="donutwrap rise">
+    <div id="donut"></div>
+    <div class="dlegend" id="dlegend"></div>
+  </div>
+  ${foot("Despesas · Distribuição")}
+</section>`);
+
+/* 8 — DETALHAMENTO (item a item) */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DESPESAS")}
+  <div class="eyebrow rise">Detalhamento</div>
+  <h1 class="head sm rise" style="margin-bottom:14px;font-size:34px">Para onde vai o dinheiro, item a item</h1>
+  <div class="apx rise">${apx}</div>
+  ${foot("Despesas · Detalhamento")}
+</section>`);
+
+/* 9 — FINANCIAMENTOS (o peso) */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DESPESAS")}
+  <div class="eyebrow rise">O peso dos financiamentos</div>
+  <h1 class="head sm rise" style="margin-bottom:22px">Três parcelas comem 41% da renda</h1>
+  <div class="cards c3 rise">
+    <div class="card crit"><span class="ctag">Moradia</span><div class="cname" style="font-size:21px">Financiamento do imóvel</div><div class="cbig">R$ 11.200</div><div class="cdesc">26,7% da renda — sozinho, o maior compromisso da família.</div></div>
+    <div class="card crit"><span class="ctag">Transporte</span><div class="cname" style="font-size:21px">Financiamento carro 1</div><div class="cbig">R$ 3.400</div><div class="cdesc">Parcela do primeiro veículo financiado.</div></div>
+    <div class="card crit"><span class="ctag">Transporte</span><div class="cname" style="font-size:21px">Financiamento carro 2</div><div class="cbig">R$ 2.600</div><div class="cdesc">Parcela do segundo veículo financiado.</div></div>
+  </div>
+  <div class="seal rise">Só em parcelas de financiamento: <b>R$ 17.200/mês</b> — 41% de tudo o que a família ganha.</div>
+  ${foot("Despesas · Financiamentos")}
+</section>`);
+
+/* 10 — FLUXO DE CAIXA (horizontal, sem sobreposição) */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DESPESAS")}
+  <div class="eyebrow rise">Fluxo de caixa</div>
+  <h1 class="head sm rise" style="margin-bottom:8px">O mês fecha praticamente no zero</h1>
+  <div class="hflow rise">
+    <div class="hfrow"><div class="hlbl">Renda líquida<small>entradas do mês</small></div><div class="hftrack"><div class="hffill rev" style="width:100%"></div></div><div class="hfval">R$ 42.000</div></div>
+    <div class="hfrow"><div class="hlbl">(−) Despesas totais<small>99,5% da renda</small></div><div class="hftrack"><div class="hffill exp" style="width:99.5%"></div></div><div class="hfval amber">– R$ 41.800</div></div>
+    <div class="hfrow"><div class="hlbl">(=) Saldo / poupança<small>0,48% da renda</small></div><div class="hftrack"><div class="hffill res" style="width:0.8%"></div></div><div class="hfval">+ R$ 200</div></div>
+  </div>
+  <p class="lead rise" style="font-size:18px;margin-top:30px">Qualquer gasto não previsto converte o superávit de R$ 200 em déficit.</p>
+  ${foot("Despesas · Fluxo de caixa")}
+</section>`);
+
+/* 11 — ESTRUTURA fixos x variaveis */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DESPESAS")}
+  <div class="eyebrow rise">Estrutura dos gastos</div>
+  <h1 class="head sm rise" style="margin-bottom:4px">83% das despesas são <span class="mark">fixas</span></h1>
+  <div class="stack rise">
+    <div class="s fix"><small>Fixos</small><b>83,3%</b></div>
+    <div class="s var"><small>Variáveis</small><b>11,7%</b></div>
+    <div class="s dis"><small>Discric.</small><b>5,0%</b></div>
+  </div>
+  <p class="lead rise" style="font-size:18px">Compromissos contratuais dominam o orçamento. Diante de uma queda de renda, a família teria pouquíssima margem de ajuste no curto prazo — a maior parte das contas não se corta de um mês para o outro.</p>
+  ${foot("Despesas · Estrutura")}
+</section>`);
+
+/* 12 — DIVIDER DIAGNÓSTICO */
+slides.push(`<section class="slide divider navy">
+  <div class="top"><div class="secnum">Seção 03 · Análise crítica</div><div class="brand2">IBMEC.</div></div>
+  <div class="rise"><div class="kicker">O que os indicadores revelam</div>
+  <h1>O diagnóstico</h1>
+  <p class="lead">A virada do trabalho: três indicadores em estado crítico e um padrão de vida assumido acima da capacidade prudente.</p></div>
+</section>`);
+
+/* 13 — LEITURA EXECUTIVA */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Leitura executiva</div>
+  <h1 class="head sm rise" style="margin-bottom:26px">Três números que acendem o alerta</h1>
+  <div class="cards c3 rise">
+    <div class="card crit"><span class="ctag">Fluxo de caixa</span><div class="cbig">+R$ 200</div><div class="cdesc">Superávit de apenas 0,48% da renda. O mês fecha no limite.</div></div>
+    <div class="card crit"><span class="ctag">Taxa de poupança</span><div class="cbig">0,48%</div><div class="cdesc">Muito abaixo do mínimo de 10–20% recomendado pela literatura.</div></div>
+    <div class="card crit"><span class="ctag">Reserva de emergência</span><div class="cbig">0,6 mês</div><div class="cdesc">Cobre menos de um mês de despesas. O ideal é de 3 a 6 meses.</div></div>
+  </div>
+  <p class="lead rise" style="font-size:18px;margin-top:24px">Renda elevada, mas fragilidade estrutural: o índice de saúde financeira geral é <b>crítico</b>.</p>
+  ${foot("Diagnóstico · Leitura executiva")}
+</section>`);
+
+/* 14 — PONTOS CRÍTICOS */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Pontos críticos</div>
+  <h1 class="head sm rise" style="margin-bottom:22px">Onde está o problema</h1>
+  <div class="cards c2 rise">
+    <div class="card crit"><span class="ctag">Crítico · teto ~30%</span><div class="cname">Moradia</div><div class="cbig">35,7%</div><div class="cdesc">Acima do teto usual de 30% da renda. Puxada pelo financiamento imobiliário de R$ 11.200.</div></div>
+    <div class="card crit"><span class="ctag">Crítico · teto ~15%</span><div class="cname">Transporte</div><div class="cbig">19,1%</div><div class="cdesc">Bem acima dos 15% recomendados. Duas parcelas de carro somam R$ 6.000.</div></div>
+  </div>
+  <div class="seal rise">Juntas, moradia e transporte absorvem <b>54,8% da renda</b> — inflação do estilo de vida.</div>
+  ${foot("Diagnóstico · Pontos críticos")}
+</section>`);
+
+/* 15 — O QUE ESTÁ SAUDÁVEL */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Contraponto</div>
+  <h1 class="head sm rise" style="margin-bottom:22px">O consumo do dia a dia está sob controle</h1>
+  <div class="cards c3 rise">
+    <div class="card good"><span class="ctag">Saudável · ≤20%</span><div class="cname">Educação</div><div class="cbig">12,4%</div><div class="cdesc">Duas escolas particulares + inglês, dentro do padrão.</div></div>
+    <div class="card good"><span class="ctag">Saudável · 5–10%</span><div class="cname">Saúde</div><div class="cbig">7,1%</div><div class="cdesc">Plano para 4 vidas e despesas avulsas, na faixa ideal.</div></div>
+    <div class="card good"><span class="ctag">Abaixo · econômico</span><div class="cname">Alimentação</div><div class="cbig">9,3%</div><div class="cdesc">Gasto comedido, abaixo dos 10–15% típicos.</div></div>
+  </div>
+  <p class="lead rise" style="font-size:18px;margin-top:24px">O desequilíbrio não vem do cotidiano — vem de duas decisões patrimoniais de longo prazo.</p>
+  ${foot("Diagnóstico · O que está saudável")}
+</section>`);
+
+/* 16 — RÉGUA 50/30/20 */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Fundamentação · regra 50/30/20</div>
+  <h1 class="head sm rise" style="margin-bottom:8px;font-size:36px">As necessidades essenciais estouram o teto</h1>
+  <div class="rule5020 rise">
+    <div class="vbars">
+      <div class="vbar"><div class="colname">Recomendado<br>(Warren &amp; Tyagi, 2005)</div>
+        <div class="vstack"><span class="vneed" style="height:50%">50% Necessidades</span><span class="vwant" style="height:30%">30% Desejos</span><span class="vsave" style="height:20%">20% Poupança</span></div></div>
+      <div class="vbar"><div class="colname">Realizado<br>(Oliveira Santos)</div>
+        <div class="vstack"><span class="vneed" style="height:90.8%">90,8% Necessidades</span><span class="vwant" style="height:8.7%">8,7%</span><span class="vsave" style="height:0.5%"></span></div></div>
+    </div>
+    <div>
+      <p class="lead" style="font-size:18px">Pela régua 50/30/20, cerca de <b>90% da renda</b> é consumida por necessidades essenciais — contra o teto de 50%. Isso inviabiliza, na prática, a meta de 20% de poupança.</p>
+      <p class="methodnote" style="margin-top:18px">O princípio de "pague-se primeiro" — separar a poupança antes das demais despesas — remonta à literatura clássica de finanças (Clason, 1926).</p>
+    </div>
+  </div>
+  ${foot("Diagnóstico · Regra 50/30/20")}
+</section>`);
+
+/* 17 — REALIZADO × PADRÃO */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Realizado × padrão da literatura</div>
+  <h1 class="head sm rise" style="margin-bottom:20px;font-size:36px">Cada categoria contra o recomendado</h1>
+  <div class="cmp rise">${cmpHtml}</div>
+  <p class="methodnote rise" style="margin-top:18px">Padrões: regra 50/30/20 (Warren &amp; Tyagi, 2005) e parâmetros de orçamento por categoria (Ramsey, 2003); reserva de 3–6 meses (Cerbasi, 2004). Barras em âmbar indicam categorias acima do teto.</p>
+  ${foot("Diagnóstico · Realizado × padrão")}
+</section>`);
+
+/* 18 — RESERVA DE EMERGÊNCIA */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Reserva de emergência</div>
+  <h1 class="head sm rise" style="margin-bottom:14px">A reserva que ainda não existe</h1>
+  <div class="resgrid rise">
+    <div>
+      <div class="resbig">0,6<small>MÊS DE COBERTURA HOJE</small></div>
+      <div style="margin-top:20px;font-size:16px;color:var(--muted);line-height:1.55">Reserva acumulada de <b style="color:var(--ink)">R$ 25.000</b>.<br>Meta de 3 a 6 meses: <b style="color:var(--ink)">R$ 125.400 a R$ 250.800</b>.</div>
+    </div>
+    <div>
+      <div class="gscale"><span>0</span><span>3 meses · mínimo</span><span>6 meses · ideal</span></div>
+      <div class="gauge"><div class="band"></div><div class="now" style="width:10%"><span class="nowlab">0,6</span></div></div>
+      <div style="font-size:13px;color:var(--faint)">A faixa âmbar é o intervalo recomendado pela literatura (Cerbasi, 2004).</div>
+    </div>
+  </div>
+  <div class="resnote rise"><div class="rn-n">40+</div><p><b>Anos.</b> No ritmo atual de poupança (R$ 200/mês), a família levaria mais de quatro décadas para formar sequer o mínimo de três meses de reserva. Na prática, a reserva não está sendo construída — porque a taxa de poupança é de apenas 0,48%.</p></div>
+  ${foot("Diagnóstico · Reserva de emergência")}
+</section>`);
+
+/* 19 — INDICADORES */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · DIAGNÓSTICO")}
+  <div class="eyebrow rise">Os 6 indicadores financeiros</div>
+  <h1 class="head sm rise" style="margin-bottom:18px;font-size:36px">Painel de saúde financeira</h1>
+  <div class="indgrid rise">${indHtml}</div>
+  ${foot("Diagnóstico · Indicadores")}
+</section>`);
+
+/* 20 — DIVIDER RECOMENDAÇÕES */
+slides.push(`<section class="slide divider amber">
+  <div class="top"><div class="secnum">Seção 04 · Plano de virada</div><div class="brand2">IBMEC.</div></div>
+  <div class="rise"><div class="kicker">O que fazer com a mesma renda</div>
+  <h1>Recomendações</h1>
+  <p class="lead">Atacar os dois pontos críticos sem comprometer o que já está saudável.</p></div>
+</section>`);
+
+/* 21 — PLANO (4 prioridades, elaborado) */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · RECOMENDAÇÕES")}
+  <div class="eyebrow rise">O plano</div>
+  <h1 class="head sm rise" style="margin-bottom:18px;font-size:36px">Quatro movimentos para virar o jogo</h1>
+  <div class="steps rise">
+    <div class="step"><div class="n">1</div><div><span class="when">Imediato</span><h4>Reduzir o peso do transporte</h4><p>Substituir ou quitar um dos carros financiados leva o transporte de 19,1% para perto dos 15% recomendados e libera caixa de imediato, dado o custo elevado dos juros.</p></div></div>
+    <div class="step"><div class="n">2</div><div><span class="when">Médio prazo</span><h4>Renegociar a moradia</h4><p>Portabilidade ou renegociação do financiamento imobiliário — ou um imóvel cuja parcela caiba nos 30% da renda — destrava a maior despesa do orçamento.</p></div></div>
+    <div class="step"><div class="n">3</div><div><span class="when">Prioritário</span><h4>Constituir a reserva, pagando-se primeiro</h4><p>Aporte automático mensal em aplicação de liquidez diária, tratado como despesa fixa, até atingir de 3 a 6 meses de despesa.</p></div></div>
+    <div class="step"><div class="n">4</div><div><span class="when">Contínuo</span><h4>Elevar a taxa de poupança</h4><p>Com a economia de moradia e transporte, subir a poupança dos atuais 0,48% rumo aos 10% a 20%, sustentando objetivos de longo prazo.</p></div></div>
+  </div>
+  ${foot("Recomendações · Plano")}
+</section>`);
+
+/* 22 — IMPACTO ESPERADO (antes → depois) */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · RECOMENDAÇÕES")}
+  <div class="eyebrow rise">O impacto esperado</div>
+  <h1 class="head sm rise" style="margin-bottom:24px">A mesma renda, outro resultado</h1>
+  <div class="impact rise">
+    <div class="imcard"><div class="imname">Moradia + transporte (% da renda)</div><div class="imrow"><span class="imnow">54,8%</span><span class="imarrow">→</span><span class="imgoal">~45%</span></div></div>
+    <div class="imcard"><div class="imname">Taxa de poupança</div><div class="imrow"><span class="imnow">0,48%</span><span class="imarrow">→</span><span class="imgoal">10–20%</span></div></div>
+    <div class="imcard"><div class="imname">Reserva de emergência</div><div class="imrow"><span class="imnow">0,6 mês</span><span class="imarrow">→</span><span class="imgoal">3–6 meses</span></div></div>
+  </div>
+  <p class="lead rise" style="font-size:19px;margin-top:30px">O problema nunca foi a renda. Reorganizando dois compromissos patrimoniais e poupando primeiro, os Oliveira Santos sairiam do limite e passariam a <b>construir patrimônio</b>.</p>
+  ${foot("Recomendações · Impacto esperado")}
+</section>`);
+
+/* 23 — CONCLUSÃO */
+slides.push(`<section class="slide">
+  ${chrome(SECT+" · CONCLUSÃO")}
+  <div class="body">
+    <div class="eyebrow rise">Conclusão</div>
+    <h1 class="head rise">A mesma renda pode construir<br><span class="mark">segurança e patrimônio.</span></h1>
+    <p class="lead rise" style="margin-top:24px">O problema não está no consumo cotidiano, e sim em duas decisões patrimoniais. Com ajustes em moradia e transporte e disciplina de poupança, os Oliveira Santos sairiam do limite e passariam a acumular. O caso prova que planejar — e medir com indicadores — importa mais do que quanto se ganha.</p>
+  </div>
+  ${foot("Conclusão")}
+</section>`);
+
+/* 24 — REFERÊNCIAS */
+slides.push(`<section class="slide divider navy" style="justify-content:flex-start;padding-top:54px">
+  <div class="top" style="border-color:rgba(255,255,255,.25)"><div class="secnum" style="color:rgba(255,255,255,.85)">Referências bibliográficas · ABNT</div><div class="brand2" style="color:#fff">IBMEC.</div></div>
+  <div class="refs rise" style="margin-top:22px">
+    <div class="r"><i>BANCO CENTRAL DO BRASIL.</i> Caderno de Educação Financeira – Gestão de Finanças Pessoais. Brasília: BCB, 2013.</div>
+    <div class="r"><i>CERBASI, Gustavo.</i> Casais inteligentes enriquecem juntos. São Paulo: Editora Gente, 2004.</div>
+    <div class="r"><i>CLASON, George S.</i> O homem mais rico da Babilônia. Rio de Janeiro: HarperCollins, 2017.</div>
+    <div class="r"><i>GITMAN, Lawrence J.</i> Princípios de administração financeira. 12. ed. São Paulo: Pearson Prentice Hall, 2010.</div>
+    <div class="r"><i>IBGE.</i> Pesquisa de Orçamentos Familiares 2017-2018: primeiros resultados. Rio de Janeiro: IBGE, 2019.</div>
+    <div class="r"><i>RAMSEY, Dave.</i> The total money makeover. Nashville: Thomas Nelson, 2003.</div>
+    <div class="r"><i>WARREN, Elizabeth; TYAGI, Amelia Warren.</i> All Your Worth: The Ultimate Lifetime Money Plan. New York: Free Press, 2005.</div>
+  </div>
+</section>`);
+
+/* ---- mount ---- */
+const stage=document.getElementById('stage');
+stage.innerHTML=slides.join('');
+const allSlides=[...stage.querySelectorAll('.slide')];
+N=allSlides.length;
+allSlides.forEach((s,idx)=>{
+  const ft=s.querySelector('.foot'); if(!ft) return;
+  const dt=ft.querySelector('.dots'); if(!dt) return;
+  const page=idx+1;
+  ft.querySelector('.pageno').innerHTML=`<b>${String(page).padStart(2,'0')}</b> / ${N}`;
+  let dots=''; for(let i=0;i<N;i++) dots+=`<i class="${i===idx?'on':''}"></i>`;
+  dt.innerHTML=dots;
+});
+document.getElementById('tot').textContent=N;
+
+/* ---- donut build ---- */
+(function(){
+  const sorted=[...CATS].map((c,idx)=>({...c,idx})).sort((a,b)=>b.v-a.v);
+  const total=CATS.reduce((s,c)=>s+c.v,0);
+  const cx=170,cy=170,r=130,rin=78;let ang=-Math.PI/2;
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 340 340");svg.setAttribute("width","320");svg.setAttribute("height","320");
+  sorted.forEach((c,i)=>{
+    const frac=c.v/total;const a2=ang+frac*Math.PI*2;
+    const x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang);
+    const x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    const xi2=cx+rin*Math.cos(a2),yi2=cy+rin*Math.sin(a2);
+    const xi1=cx+rin*Math.cos(ang),yi1=cy+rin*Math.sin(ang);
+    const large=frac>0.5?1:0;
+    const col=c.n==="Moradia"?"#F5AC00":RAMP[Math.min(i,RAMP.length-1)];
+    c._col=col;
+    const p=document.createElementNS(NS,"path");
+    p.setAttribute("d",`M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} L ${xi2} ${yi2} A ${rin} ${rin} 0 ${large} 0 ${xi1} ${yi1} Z`);
+    p.setAttribute("fill",col);p.setAttribute("stroke","#FBFAF7");p.setAttribute("stroke-width","2");
+    svg.appendChild(p);ang=a2;
+  });
+  const t1=document.createElementNS(NS,"text");
+  t1.setAttribute("x",cx);t1.setAttribute("y",cy-6);t1.setAttribute("text-anchor","middle");
+  t1.setAttribute("font-family","Fraunces,serif");t1.setAttribute("font-size","30");t1.setAttribute("font-weight","600");t1.setAttribute("fill","#041229");
+  t1.textContent="R$ 41,8k";
+  const t2=document.createElementNS(NS,"text");
+  t2.setAttribute("x",cx);t2.setAttribute("y",cy+18);t2.setAttribute("text-anchor","middle");
+  t2.setAttribute("font-family","Hanken Grotesk,sans-serif");t2.setAttribute("font-size","12");t2.setAttribute("font-weight","700");t2.setAttribute("letter-spacing","2");t2.setAttribute("fill","#9aa3b2");
+  t2.textContent="DESPESAS/MÊS";
+  svg.appendChild(t1);svg.appendChild(t2);
+  document.getElementById('donut').appendChild(svg);
+  const leg=document.getElementById('dlegend');
+  sorted.forEach(c=>{const d=document.createElement('div');d.className='li';
+    d.innerHTML=`<span class="sw" style="background:${c._col}"></span><span class="nm">${c.n}</span><span class="vv">R$ ${fmt(c.v)} · ${c.pd}</span>`;
+    leg.appendChild(d);});
+})();
+
+/* ---- navigation ---- */
+let cur=0;const els=[...document.querySelectorAll('.slide')];
+function show(i){cur=Math.max(0,Math.min(N-1,i));els.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  document.getElementById('cur').textContent=cur+1;}
+function next(){show(cur+1)}function prev(){show(cur-1)}
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();next()});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();prev()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(N-1)}
+});
+document.getElementById('deck').addEventListener('click',e=>{
+  if(e.target.closest('.nav'))return;
+  const rect=stage.getBoundingClientRect();
+  if(e.clientX<rect.left+rect.width*0.28)prev();else next();
+});
+
+/* ---- scale stage to viewport ---- */
+function resize(){const w=window.innerWidth,h=window.innerHeight;
+  const s=Math.min(w/1280,h/720);stage.style.transform=`scale(${s})`;}
+window.addEventListener('resize',resize);resize();show(0);
+</script>
+</body>
+</html>
